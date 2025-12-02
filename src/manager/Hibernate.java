@@ -10,6 +10,7 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
 
 import model.Mark;
+import model.MarkAverage;
 import model.User;
 
 public class Hibernate {
@@ -21,6 +22,7 @@ public class Hibernate {
 
 		// CRUD
 		int id = insertUser();
+		System.out.println("Inserted User ID: " + id);
 		User user = getUser(id);
 		updateUser(user);
 		deleteUser(user);
@@ -160,7 +162,7 @@ public class Hibernate {
 
 	private void addMarkAverage(User user) {
 		// we generate a new Mark element to assign to the User markAverage field.
-		Mark markAverage = new Mark(3, "I");
+		MarkAverage markAverage = new MarkAverage(3, "I");
 
 		// we add this element to the user
 		user.setMarkAverage(markAverage);
@@ -194,10 +196,12 @@ public class Hibernate {
 			//we generate and save all new Mark elements
 			for (int i = 0; i < 3; i ++) {
 				Mark mark = new Mark(numbers[i], letters[i]);
+				mark.setUser(user);  //we set the user for this mark
 				session.save(mark);
 				
 				//we add the mark element to the arrayList of the user
 				marks.add(mark);
+				
 			}
 			
 			// we update this information in the Database

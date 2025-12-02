@@ -5,6 +5,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 @Entity  //Specifies that this corresponds to a Database table.
@@ -22,6 +24,10 @@ public class Mark {
 	@Column
 	private String letter;
 	
+	@ManyToOne
+    @JoinColumn(name = "user_id", nullable = true)
+    private User user;
+	
 	//Empty constructor is needed
 	public Mark(){} 
 	 
@@ -34,6 +40,14 @@ public class Mark {
 	public String toString() {
 		return "Mark [id=" + id + ", number=" + number
 				+ ", letter=" + letter + "]";
+	}
+	
+	public User getUser() {
+		return user;
+	}
+	
+	public void setUser(User user) {
+		this.user = user;
 	}
 	
 }

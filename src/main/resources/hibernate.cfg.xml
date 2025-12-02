@@ -15,6 +15,7 @@
 		<property name="show_sql">true</property>
 		<mapping class="model.User"/>
 		<mapping class="model.Mark"/>
+		<mapping class="model.MarkAverage"/>
 	</session-factory>
 	
 </hibernate-configuration>
